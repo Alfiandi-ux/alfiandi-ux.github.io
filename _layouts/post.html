@@ -1,103 +1,87 @@
 ---
 layout: null
 ---
+{%- assign meta_description = page.excerpt | default: page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape -%}
+{%- assign label = page.tags[0] | default: page.category | default: "Catatan" -%}
+{%- assign cover = page.image | default: page.thumbnail -%}
+{%- assign read_time = content | strip_html | number_of_words | divided_by: 180.0 | ceil -%}
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Judul tab browser otomatis mengikuti judul artikel -->
   <title>{{ page.title }} | Alfiandi-ux</title>
-  
-  <style>
-    /* CSS Dasar (Sama dengan halaman depan agar seragam) */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; background-color: #f8fafc; color: #334155; line-height: 1.8; }
-    
-    /* Header Navigasi */
-    header { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
-    .nav-container { max-width: 800px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.25rem; font-weight: 700; color: #0f172a; letter-spacing: -0.5px; text-decoration: none; }
-    .logo span { color: #2563eb; }
-    .btn-back { font-size: 0.9rem; font-weight: 600; color: #64748b; text-decoration: none; display: flex; align-items: center; gap: 4px; transition: color 0.2s; }
-    .btn-back:hover { color: #2563eb; }
-
-    /* Area Artikel */
-    .article-container { max-width: 800px; margin: 50px auto; padding: 0 20px; }
-    
-    /* Judul & Meta Artikel */
-    .article-header { text-align: center; margin-bottom: 40px; }
-    .article-meta { color: #64748b; font-size: 0.95rem; margin-bottom: 16px; font-weight: 500; }
-    .article-title { font-size: 2.5rem; font-weight: 800; color: #0f172a; line-height: 1.2; margin-bottom: 24px; letter-spacing: -0.02em; }
-    
-    /* GAMBAR UTAMA ARTIKEL */
-    .article-image { width: 100%; max-height: 500px; object-fit: cover; border-radius: 16px; margin-bottom: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); background-color: #e2e8f0; }
-
-    /* Isi Artikel (Tipografi Markdown) */
-    .article-content { font-size: 1.125rem; color: #334155; }
-    .article-content p { margin-bottom: 1.5em; }
-    .article-content a { color: #2563eb; text-decoration: underline; text-underline-offset: 4px; }
-    .article-content a:hover { color: #1d4ed8; }
-    .article-content h2, .article-content h3 { color: #0f172a; margin-top: 2em; margin-bottom: 1em; font-weight: 700; line-height: 1.3; }
-    .article-content h2 { font-size: 1.8rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
-    .article-content h3 { font-size: 1.4rem; }
-    .article-content img { max-width: 100%; border-radius: 12px; margin: 2em 0; display: block; }
-    .article-content ul, .article-content ol { margin-bottom: 1.5em; padding-left: 1.5em; }
-    .article-content li { margin-bottom: 0.5em; }
-    .article-content blockquote { border-left: 4px solid #2563eb; background: #eff6ff; color: #475569; font-style: italic; padding: 20px; border-radius: 0 12px 12px 0; margin-bottom: 1.5em; font-size: 1.05rem; }
-    .article-content pre, .article-content code { background: #f1f5f9; border-radius: 6px; font-size: 0.9rem; font-family: monospace; }
-    .article-content pre { padding: 16px; overflow-x: auto; margin-bottom: 1.5em; }
-    .article-content code { padding: 2px 6px; }
-    
-    /* Responsivitas */
-    @media (max-width: 768px) {
-      .article-title { font-size: 1.8rem; }
-      .article-content { font-size: 1.05rem; }
-    }
-
-    footer { text-align: center; font-size: 0.85rem; color: #94a3b8; margin-top: 80px; padding: 40px 20px; border-top: 1px solid #e2e8f0; }
-  </style>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="theme-color" content="#06070f">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/manrope.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/glass.css' | relative_url }}">
+  <script src="{{ '/assets/js/glass.js' | relative_url }}" defer></script>
 </head>
-<body>
+<body id="top">
 
-  <header>
-    <div class="nav-container">
-      <a href="{{ site.baseurl }}/" class="logo">Alfiandi<span>-ux</span></a>
-      <a href="{{ site.baseurl }}/" class="btn-back">← Kembali</a>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb--violet"></span>
+    <span class="orb orb--cyan"></span>
+    <span class="orb orb--rose"></span>
+    <span class="orb orb--amber"></span>
+    <span class="ambient__mesh"></span>
+    <span class="ambient__grain"></span>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="nav-shell glass">
+      <a href="{{ '/' | relative_url }}" class="brand" aria-label="Alfiandi-ux — Beranda">Alfiandi<span>-ux</span></a>
+      <a class="nav-cta" href="{{ '/' | relative_url }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M11 18l-6-6 6-6"/>
+        </svg>
+        Kembali
+      </a>
     </div>
   </header>
 
-  <main class="article-container">
-    
-    <div class="article-header">
-      <div class="article-meta">
-        <!-- Tag kategori jika ada -->
-        {% if page.tags.size > 0 %}<span style="color: #2563eb; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; margin-right: 12px; letter-spacing: 0.5px;">{{ page.tags[0] }}</span>{% endif %}
-        
-        {{ page.date | date: "%-d %B %Y" }} • Oleh {{ page.author | default: "Alfiandi" }}
+  <main class="post-main">
+    <article>
+      <header class="article-header glass">
+        <div class="article-meta">
+          <span class="badge">{{ label }}</span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+          <span>Oleh {{ page.author | default: "Alfiandi" }}</span>
+          <span>{{ read_time }} menit baca</span>
+        </div>
+
+        <h1 class="article-title">{{ page.title }}</h1>
+      </header>
+
+      {%- if cover %}
+      <figure class="article-cover glass">
+        <img src="{{ cover | relative_url }}" alt="{{ page.title }}" fetchpriority="high">
+      </figure>
+      {%- endif %}
+
+      <div class="article-content glass">
+        {{ content }}
       </div>
-      
-      <!-- Judul Artikel -->
-      <h1 class="article-title">{{ page.title }}</h1>
+    </article>
+
+    <div class="post-end">
+      <a class="nav-cta" href="{{ '/' | relative_url }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M11 18l-6-6 6-6"/>
+        </svg>
+        Kembali ke beranda
+      </a>
     </div>
-
-    <!-- LOGIKA MEMUNCULKAN GAMBAR ARTIKEL -->
-    <!-- Di dalam post.html, kita menggunakan kata 'page.image' bukan 'post.image' -->
-    {% if page.image %}
-      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" class="article-image">
-    {% elsif page.thumbnail %}
-      <img src="{{ page.thumbnail | relative_url }}" alt="{{ page.title }}" class="article-image">
-    {% endif %}
-
-    <!-- LOGIKA MEMUNCULKAN ISI TULISAN DARI DECAP CMS -->
-    <div class="article-content">
-      {{ content }}
-    </div>
-
   </main>
 
-  <footer>
-    <p>© {{ site.time | date: "%Y" }} Alfiandi-ux. Sistem ditenagai oleh Jekyll & Decap CMS.</p>
+  <footer class="site-footer">
+    <div class="footer-shell glass">
+      <a href="{{ '/' | relative_url }}" class="footer-brand" aria-label="Alfiandi-ux — Beranda">Alfiandi<span>-ux</span></a>
+      <p class="footer-copy">© {{ site.time | date: "%Y" }} Alfiandi-ux. Sistem ditenagai oleh Jekyll &amp; Decap CMS.</p>
+      <a href="#top" class="footer-link">Kembali ke atas <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 
 </body>
