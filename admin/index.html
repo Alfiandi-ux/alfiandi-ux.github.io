@@ -1,11 +1,158 @@
 <!doctype html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Admin — Alfiandi</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel Admin — Alfiandi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <header class="topbar">
+    <div class="brand">Panel Admin <small>Alfiandi-ux</small></div>
+    <div class="userbox" id="userBox" hidden>
+      <img id="userAvatar" class="avatar" alt="" hidden>
+      <span id="userName"></span>
+      <button id="logoutBtn" class="btn sm on-dark" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ LOGIN ============ -->
+    <section id="loginView" hidden>
+      <div class="card login-card">
+        <h1>Masuk untuk menulis</h1>
+        <p class="hint">Panel ini menyimpan tulisan dan gambar langsung ke repositori GitHub
+          <strong>Alfiandi-ux/alfiandi-ux.github.io</strong>. Tidak ada server tambahan — cukup satu
+          Personal Access Token GitHub.</p>
+
+        <div class="field">
+          <span>Personal Access Token (classic)</span>
+          <input type="password" id="tokenInput" placeholder="ghp_..." autocomplete="off" spellcheck="false" autocapitalize="off">
+        </div>
+        <label class="check"><input type="checkbox" id="rememberCheck" checked> Ingat token di perangkat ini</label>
+        <div class="actions">
+          <button id="loginBtn" class="btn primary" type="button">Masuk</button>
+        </div>
+        <div id="loginError" class="error" hidden></div>
+
+        <details class="help">
+          <summary>Belum punya token? Lihat cara membuatnya (sekali saja)</summary>
+          <ol>
+            <li>Buka <a id="tokenLink" href="https://github.com/settings/tokens/new?scopes=public_repo&description=Panel%20Admin%20Alfiandi" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (sudah terisi otomatis).</li>
+            <li>Centang scope <strong>public_repo</strong> (atau <strong>repo</strong>).</li>
+            <li>Klik <strong>Generate token</strong>, salin token <code>ghp_...</code> yang muncul.</li>
+            <li>Tempel token di kolom atas, lalu klik <strong>Masuk</strong>.</li>
+          </ol>
+          <p class="hint">Token hanya disimpan di browser perangkat ini (localStorage) dan hanya dikirim ke
+            <code>api.github.com</code>. Kalau tidak dicentang “Ingat”, token hilang saat tab ditutup.
+            Untuk mencabut akses, hapus token di halaman GitHub tadi.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ APP ============ -->
+    <section id="appView" hidden>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="posts" type="button">Tulisan</button>
+        <button class="tab" data-tab="upload" type="button">Upload Gambar</button>
+      </nav>
+
+      <!-- TAB: TULISAN -->
+      <div id="tab-posts" class="tab-panel">
+        <div class="toolbar">
+          <input type="text" id="searchInput" class="search" placeholder="Cari judul tulisan...">
+          <button id="newPostBtn" class="btn primary" type="button">+ Tulisan Baru</button>
+        </div>
+        <div id="postsStatus" class="status" hidden></div>
+        <div id="postList" class="post-list"></div>
+      </div>
+
+      <!-- TAB: UPLOAD GAMBAR -->
+      <div id="tab-upload" class="tab-panel" hidden>
+        <div class="card">
+          <h3>Upload gambar ke website</h3>
+          <p class="hint">Gambar disimpan di <code>assets/images/uploads/</code> pada repo. Setelah terunggah,
+            salin URL-nya untuk dipakai di tulisan (Markdown: <code>![keterangan](URL)</code>).</p>
+          <label class="file-drop" for="galleryInput">
+            <strong>Pilih gambar</strong>
+            <span>atau ketuk di sini — bisa banyak file sekaligus (JPG, PNG, WEBP, GIF, AVIF, SVG)</span>
+            <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+          </label>
+          <div id="uploadResults" class="upload-results"></div>
+        </div>
+        <h3 class="section-head">Gambar tersimpan</h3>
+        <div id="galleryStatus" class="status" hidden></div>
+        <div id="galleryGrid" class="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ============ EDITOR ============ -->
+    <section id="editorView" hidden>
+      <div class="editor-head">
+        <button id="backBtn" class="btn ghost sm" type="button">← Kembali</button>
+        <h2 id="editorTitle">Tulisan Baru</h2>
+      </div>
+
+      <form id="postForm" class="card" novalidate>
+        <label class="field">
+          <span>Judul</span>
+          <input type="text" id="titleInput" placeholder="Judul tulisan" autocomplete="off">
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Tanggal &amp; jam tayang</span>
+            <input type="datetime-local" id="dateInput">
+          </label>
+          <label class="field" id="slugField">
+            <span>Slug URL (huruf kecil, angka, tanda hubung)</span>
+            <input type="text" id="slugInput" placeholder="otomatis dari judul" autocapitalize="off" spellcheck="false">
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Gambar sampul (opsional)</span>
+          <div class="cover-picker">
+            <label class="btn ghost sm file-btn" for="coverInput">Pilih gambar sampul</label>
+            <input type="file" id="coverInput" accept="image/*" hidden>
+            <span id="coverName" class="hint"></span>
+          </div>
+          <div id="coverPreview" class="cover-preview" hidden>
+            <img id="coverImg" alt="Pratinjau gambar sampul">
+            <button id="removeCover" class="btn danger sm" type="button">Hapus gambar</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Isi tulisan (Markdown)</span>
+          <textarea id="bodyInput" rows="16" placeholder="Tulis isi artikel di sini..."></textarea>
+        </label>
+
+        <div class="toolbar editor-tools">
+          <label class="btn ghost sm file-btn" for="insertImageInput">Sisipkan gambar ke isi</label>
+          <input type="file" id="insertImageInput" accept="image/*" multiple hidden>
+          <button id="previewBtn" class="btn ghost sm" type="button">Pratinjau</button>
+          <span id="insertStatus" class="hint" aria-live="polite"></span>
+        </div>
+        <div id="previewBox" class="preview" hidden></div>
+
+        <div id="saveError" class="error" hidden></div>
+
+        <div class="actions editor-actions">
+          <button type="submit" id="saveBtn" class="btn primary">Publish</button>
+          <button type="button" id="cancelBtn" class="btn ghost">Batal</button>
+        </div>
+        <p class="hint editor-note">Setelah disimpan, perubahan masuk sebagai commit di GitHub dan situs
+          dibangun ulang otomatis (±1–2 menit).</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
