@@ -8,9 +8,32 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ site.title | default: "Alfiandi-ux" }} — Catatan dan Pemikiran</title>
   <meta name="description" content="Alfiandi — blog pribadi tentang pemikiran, kehidupan, opini, dan berbagai catatan.">
-  <meta name="theme-color" content="#06070f">
+  <meta name="theme-color" content="#06070f" id="theme-color">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/manrope.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | default: 'Alfiandi-ux' }} — Feed" href="{{ '/feed.xml' | relative_url }}">
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var params = new URLSearchParams(window.location.search);
+        var forced = params.get("theme");
+        if (forced === "light" || forced === "dark") {
+          window.localStorage.setItem("theme", forced);
+        }
+        var stored = window.localStorage.getItem("theme");
+        var theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        root.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute("content", theme === "light" ? "#eef1fb" : "#06070f");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/glass.css' | relative_url }}">
   <script src="{{ '/assets/js/glass.js' | relative_url }}" defer></script>
 </head>
@@ -32,14 +55,25 @@ layout: null
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#tulisan">Tulisan</a>
       </nav>
-      <a class="nav-cta" href="{{ '/feed.xml' | relative_url }}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M5 11a8 8 0 0 1 8 8"/>
-          <path d="M5 5a14 14 0 0 1 14 14"/>
-          <circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none"/>
-        </svg>
-        RSS
-      </a>
+      <div class="nav-actions">
+        <a class="nav-cta" href="{{ '/rss.html' | relative_url }}" aria-label="Ikuti lewat RSS">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 11a8 8 0 0 1 8 8"/>
+            <path d="M5 5a14 14 0 0 1 14 14"/>
+            <circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+          RSS
+        </a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti ke mode terang" title="Ganti ke mode terang" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 

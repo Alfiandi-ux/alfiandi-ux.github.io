@@ -1,6 +1,8 @@
 # Pengaturan Utama Website
 title: Alfiandi-ux
-description: Blog pribadi dan portofolio
+description: Catatan dan pemikiran pribadi Alfiandi tentang kehidupan, tulisan, dan dunia di sekitar kita.
+author:
+  name: Alfiandi
 baseurl: "" # biarkan kosong
 url: "https://alfiandi-ux.pages.dev" # URL website Anda (dihosting di Cloudflare Pages)
 

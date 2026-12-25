@@ -1,0 +1,41 @@
+---
+layout: default
+title: Ikuti lewat RSS
+description: Berlangganan tulisan terbaru Alfiandi-ux lewat pembaca RSS favorit Anda.
+permalink: /rss.html
+---
+<p>RSS memungkinkan Anda mengikuti tulisan terbaru dari blog ini tanpa harus membuka situsnya setiap hari. Salin alamat feed di bawah, lalu tempelkan ke pembaca RSS pilihan Anda.</p>
+
+<div class="rss-box">
+  <span class="rss-label">Alamat Feed</span>
+  <div class="rss-url-row">
+    <code class="rss-url" id="feed-url">{{ '/feed.xml' | absolute_url }}</code>
+    <button class="rss-copy" type="button" data-copy-feed="{{ '/feed.xml' | absolute_url }}" data-label="Salin URL">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="11" height="11" rx="2"/>
+        <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+      </svg>
+      <span data-copy-label>Salin URL</span>
+    </button>
+  </div>
+</div>
+
+<div class="rss-actions">
+  <a class="nav-cta" href="{{ '/feed.xml' | relative_url }}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M5 11a8 8 0 0 1 8 8"/>
+      <path d="M5 5a14 14 0 0 1 14 14"/>
+      <circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none"/>
+    </svg>
+    Buka feed XML
+  </a>
+  <a class="footer-link" href="{{ '/' | relative_url }}">Kembali ke beranda <span aria-hidden="true">→</span></a>
+</div>
+
+<h2>Cara berlangganan</h2>
+<ol class="rss-steps">
+  <li>Salin alamat feed <code>{{ '/feed.xml' | absolute_url }}</code> di atas.</li>
+  <li>Buka aplikasi pembaca RSS Anda — misalnya Feedly, Inoreader, NetNewsWire, atau aplikasi RSS di ponsel.</li>
+  <li>Pilih menu tambah langganan (<em>Add feed</em> / <em>Subscribe</em>), lalu tempelkan alamat tadi.</li>
+  <li>Tulisan baru akan otomatis muncul di pembaca Anda setiap kali diterbitkan.</li>
+</ol>
