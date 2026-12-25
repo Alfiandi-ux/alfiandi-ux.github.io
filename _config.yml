@@ -2,7 +2,7 @@
 title: Alfiandi-ux
 description: Blog pribadi dan portofolio
 baseurl: "" # biarkan kosong
-url: "https://alfiandi-ux.github.io" # URL website Anda
+url: "https://alfiandi-ux.pages.dev" # URL website Anda (dihosting di Cloudflare Pages)
 
 # Pengaturan Jekyll
 markdown: kramdown
