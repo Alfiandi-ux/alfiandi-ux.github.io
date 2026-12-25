@@ -2,6 +2,7 @@
 layout: post
 title: Cara Memenangkan Pagi Hari
 date: 2026-01-16T05:58:00.000+07:00
+image: /assets/images/uploads/cover-1798173724025-35958.jpg
 ---
 1. bangun lebih pagi daripada orang lain \[04:30 am]
 2. beribadah/ bermeditasi \[sholat subuh jika muslim]
