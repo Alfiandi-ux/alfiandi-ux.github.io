@@ -14,12 +14,10 @@ permalink: /:categories/:year/:month/:day/:title.html
 include:
   - _redirects
 
-# Plugin yang diperlukan (untuk meta tag dan pagination)
+# Plugin yang diperlukan (feed dan sitemap)
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-paginate
 
 # Pengecualian file/folder yang tidak perlu diproses Jekyll
 # JANGAN masukkan "admin" ke daftar ini

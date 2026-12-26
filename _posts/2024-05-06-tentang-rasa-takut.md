@@ -7,9 +7,11 @@ image: /assets/images/uploads/1000266671.jpg
 ---
 Seperti video youtube di bawah ini:
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/w3H_xsdr-Vs" title="Apocalypto Scene - Fear" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
 
-
-https://youtu.be/w3H_xsdr-Vs
+<p class="video-caption">Jika video tidak muncul, <a href="https://youtu.be/w3H_xsdr-Vs">tonton langsung di YouTube</a>.</p>
 
 
 

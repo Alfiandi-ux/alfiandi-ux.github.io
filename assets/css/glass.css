@@ -352,9 +352,31 @@ ol {
   will-change: transform;
 }
 
-/* Hidden only while GSAP boots; the head timeout restores it if JS fails. */
+/* Hidden while motion boots; the head timeout restores it if JS fails. */
 .has-motion [data-reveal] {
   opacity: 0;
+}
+
+/* CSS + IntersectionObserver reveal */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.motion-ready [data-reveal].is-revealed {
+  animation: reveal-up 0.7s var(--ease) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- Glass surfaces ---------- */
@@ -1150,6 +1172,31 @@ main.container {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
+.article-content .video-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 1.9em 0 1em;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: #03040a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.article-content .video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.article-content .video-caption {
+  margin: -0.2em 0 1.6em;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
 .article-content blockquote {
   margin: 1.8em 0;
   padding: 22px 26px;
@@ -1275,6 +1322,24 @@ main.container {
   color: var(--link);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.page-shell .not-found-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 24px;
+}
+
+.not-found-actions .nav-cta {
+  text-decoration: none;
+  color: var(--text-on-surface);
+}
+
+.not-found-actions .footer-link {
+  text-decoration: none;
+  color: var(--text-soft);
 }
 
 /* ---------- Footer ---------- */
@@ -1590,6 +1655,11 @@ html[data-theme="light"]::-webkit-scrollbar-thumb:hover {
   box-shadow: 0 20px 45px rgba(62, 72, 130, 0.18);
 }
 
+[data-theme="light"] .article-content .video-embed {
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 20px 45px rgba(62, 72, 130, 0.18);
+}
+
 [data-theme="light"] .article-content blockquote {
   border-color: rgba(25, 28, 46, 0.08);
   border-left-color: var(--violet);
@@ -1864,6 +1934,12 @@ html[data-theme="light"]::-webkit-scrollbar-thumb:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   .orb,

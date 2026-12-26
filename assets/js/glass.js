@@ -149,25 +149,15 @@
     });
   }
 
-  // GSAP + IntersectionObserver: reveal below-the-fold blocks on scroll
+  // CSS animation + IntersectionObserver: reveal below-the-fold blocks on scroll
   const initMotion = () => {
-    const gsap = window.gsap;
-    if (!gsap) return false;
-
     const revealEls = Array.from(doc.querySelectorAll("[data-reveal]"));
 
-    if (
-      !revealEls.length ||
-      !("IntersectionObserver" in window) ||
-      typeof gsap.to !== "function"
-    ) {
-      root.classList.remove("has-motion");
-      root.classList.add("motion-ready");
-      return true;
+    if (!revealEls.length || !("IntersectionObserver" in window)) {
+      return false;
     }
 
-    gsap.set(revealEls, { opacity: 0, y: 26, willChange: "transform, opacity" });
-    // Hand visibility control from CSS to GSAP inline styles.
+    // Hand visibility control from the boot guard to the reveal styles.
     root.classList.remove("has-motion");
     root.classList.add("motion-ready");
 
@@ -175,15 +165,10 @@
       (entries, io) => {
         const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target);
         if (!visible.length) return;
-        visible.forEach((element) => io.unobserve(element));
-        gsap.to(visible, {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          ease: "power3.out",
-          stagger: visible.length > 1 ? 0.08 : 0,
-          overwrite: true,
-          clearProps: "transform,opacity,willChange",
+        visible.forEach((element, index) => {
+          io.unobserve(element);
+          element.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 70}ms`);
+          element.classList.add("is-revealed");
         });
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
@@ -196,14 +181,17 @@
   if (!reduceMotion && root.classList.contains("has-motion")) {
     try {
       if (!initMotion()) {
-        root.classList.remove("has-motion");
+        root.classList.remove("has-motion", "motion-ready");
       }
     } catch (_) {
       // Never leave content hidden if an animation fails to initialise.
-      root.classList.remove("has-motion");
-      doc.querySelectorAll("[data-reveal]").forEach((element) => element.removeAttribute("style"));
+      root.classList.remove("has-motion", "motion-ready");
+      doc.querySelectorAll("[data-reveal]").forEach((element) => {
+        element.classList.remove("is-revealed");
+        element.style.removeProperty("--reveal-delay");
+      });
     }
   } else {
-    root.classList.remove("has-motion");
+    root.classList.remove("has-motion", "motion-ready");
   }
 })();
