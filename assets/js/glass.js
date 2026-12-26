@@ -2,33 +2,29 @@
   const doc = document;
   const root = doc.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Reading progress bar
-  const progressBar = doc.querySelector(".scroll-progress span");
   const header = doc.querySelector(".site-header");
+  const progressBar = doc.querySelector(".scroll-progress span");
 
-  const updateScrollUi = () => {
+  // Sticky header state + lightweight reading progress
+  let scrollTick = false;
+  const syncScrollUi = () => {
+    if (header) {
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
     if (progressBar) {
       const scrollable = root.scrollHeight - window.innerHeight;
       const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
       progressBar.style.transform = `scaleX(${ratio})`;
     }
-    if (header) {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
-    }
+    scrollTick = false;
   };
-
-  if (progressBar || header) {
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        updateScrollUi();
-        ticking = false;
-      });
-    };
-    updateScrollUi();
+  const onScroll = () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    window.requestAnimationFrame(syncScrollUi);
+  };
+  if (header || progressBar) {
+    syncScrollUi();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
   }
@@ -151,5 +147,63 @@
         element.style.setProperty("--my", `${event.clientY - rect.top}px`);
       });
     });
+  }
+
+  // GSAP + IntersectionObserver: reveal below-the-fold blocks on scroll
+  const initMotion = () => {
+    const gsap = window.gsap;
+    if (!gsap) return false;
+
+    const revealEls = Array.from(doc.querySelectorAll("[data-reveal]"));
+
+    if (
+      !revealEls.length ||
+      !("IntersectionObserver" in window) ||
+      typeof gsap.to !== "function"
+    ) {
+      root.classList.remove("has-motion");
+      root.classList.add("motion-ready");
+      return true;
+    }
+
+    gsap.set(revealEls, { opacity: 0, y: 26, willChange: "transform, opacity" });
+    // Hand visibility control from CSS to GSAP inline styles.
+    root.classList.remove("has-motion");
+    root.classList.add("motion-ready");
+
+    const observer = new IntersectionObserver(
+      (entries, io) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target);
+        if (!visible.length) return;
+        visible.forEach((element) => io.unobserve(element));
+        gsap.to(visible, {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: visible.length > 1 ? 0.08 : 0,
+          overwrite: true,
+          clearProps: "transform,opacity,willChange",
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+
+    revealEls.forEach((element) => observer.observe(element));
+    return true;
+  };
+
+  if (!reduceMotion && root.classList.contains("has-motion")) {
+    try {
+      if (!initMotion()) {
+        root.classList.remove("has-motion");
+      }
+    } catch (_) {
+      // Never leave content hidden if an animation fails to initialise.
+      root.classList.remove("has-motion");
+      doc.querySelectorAll("[data-reveal]").forEach((element) => element.removeAttribute("style"));
+    }
+  } else {
+    root.classList.remove("has-motion");
   }
 })();

@@ -1,0 +1,116 @@
+# Dibuat otomatis oleh scripts/optimize-images.py — jangan diedit manual.
+# Jalankan ulang skrip tersebut setiap kali menambah/mengganti gambar cover.
+"/assets/images/uploads/1000188925.jpg":
+  width: 1179
+  height: 737
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/1000188925-480.avif"
+    webp: "/assets/images/optimized/1000188925-480.webp"
+  - width: 800
+    avif: "/assets/images/optimized/1000188925-800.avif"
+    webp: "/assets/images/optimized/1000188925-800.webp"
+  - width: 1179
+    avif: "/assets/images/optimized/1000188925-1179.avif"
+    webp: "/assets/images/optimized/1000188925-1179.webp"
+"/assets/images/uploads/1000199510.jpg":
+  width: 1179
+  height: 737
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/1000199510-480.avif"
+    webp: "/assets/images/optimized/1000199510-480.webp"
+  - width: 800
+    avif: "/assets/images/optimized/1000199510-800.avif"
+    webp: "/assets/images/optimized/1000199510-800.webp"
+  - width: 1179
+    avif: "/assets/images/optimized/1000199510-1179.avif"
+    webp: "/assets/images/optimized/1000199510-1179.webp"
+"/assets/images/uploads/1000230653.jpg":
+  width: 1200
+  height: 750
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/1000230653-480.avif"
+    webp: "/assets/images/optimized/1000230653-480.webp"
+  - width: 800
+    avif: "/assets/images/optimized/1000230653-800.avif"
+    webp: "/assets/images/optimized/1000230653-800.webp"
+  - width: 1200
+    avif: "/assets/images/optimized/1000230653-1200.avif"
+    webp: "/assets/images/optimized/1000230653-1200.webp"
+"/assets/images/uploads/1000256164.jpg":
+  width: 1108
+  height: 692
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/1000256164-480.avif"
+    webp: "/assets/images/optimized/1000256164-480.webp"
+  - width: 800
+    avif: "/assets/images/optimized/1000256164-800.avif"
+    webp: "/assets/images/optimized/1000256164-800.webp"
+  - width: 1108
+    avif: "/assets/images/optimized/1000256164-1108.avif"
+    webp: "/assets/images/optimized/1000256164-1108.webp"
+"/assets/images/uploads/1000266671.jpg":
+  width: 1129
+  height: 706
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/1000266671-480.avif"
+    webp: "/assets/images/optimized/1000266671-480.webp"
+  - width: 800
+    avif: "/assets/images/optimized/1000266671-800.avif"
+    webp: "/assets/images/optimized/1000266671-800.webp"
+  - width: 1129
+    avif: "/assets/images/optimized/1000266671-1129.avif"
+    webp: "/assets/images/optimized/1000266671-1129.webp"
+"/assets/images/uploads/1000276627.jpg":
+  width: 964
+  height: 602
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/1000276627-480.avif"
+    webp: "/assets/images/optimized/1000276627-480.webp"
+  - width: 800
+    avif: "/assets/images/optimized/1000276627-800.avif"
+    webp: "/assets/images/optimized/1000276627-800.webp"
+  - width: 964
+    avif: "/assets/images/optimized/1000276627-964.avif"
+    webp: "/assets/images/optimized/1000276627-964.webp"
+"/assets/images/uploads/1000336938.jpg":
+  width: 864
+  height: 540
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/1000336938-480.avif"
+    webp: "/assets/images/optimized/1000336938-480.webp"
+  - width: 800
+    avif: "/assets/images/optimized/1000336938-800.avif"
+    webp: "/assets/images/optimized/1000336938-800.webp"
+  - width: 864
+    avif: "/assets/images/optimized/1000336938-864.avif"
+    webp: "/assets/images/optimized/1000336938-864.webp"
+"/assets/images/uploads/1000342121.jpg":
+  width: 1200
+  height: 750
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/1000342121-480.avif"
+    webp: "/assets/images/optimized/1000342121-480.webp"
+  - width: 800
+    avif: "/assets/images/optimized/1000342121-800.avif"
+    webp: "/assets/images/optimized/1000342121-800.webp"
+  - width: 1200
+    avif: "/assets/images/optimized/1000342121-1200.avif"
+    webp: "/assets/images/optimized/1000342121-1200.webp"
+"/assets/images/uploads/cover-1798173724025-35958.jpg":
+  width: 720
+  height: 450
+  variants:
+  - width: 480
+    avif: "/assets/images/optimized/cover-1798173724025-35958-480.avif"
+    webp: "/assets/images/optimized/cover-1798173724025-35958-480.webp"
+  - width: 720
+    avif: "/assets/images/optimized/cover-1798173724025-35958-720.avif"
+    webp: "/assets/images/optimized/cover-1798173724025-35958-720.webp"

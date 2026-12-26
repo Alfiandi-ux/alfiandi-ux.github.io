@@ -12,6 +12,8 @@ layout: null
   <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/manrope.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/instrument-serif.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/instrument-serif-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | default: 'Alfiandi-ux' }} — Feed" href="{{ '/feed.xml' | relative_url }}">
   <script>
     (function () {
@@ -34,7 +36,20 @@ layout: null
       } catch (e) {}
     })();
   </script>
+  <script>
+    (function () {
+      try {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var root = document.documentElement;
+        root.classList.add("has-motion");
+        window.setTimeout(function () {
+          if (!root.classList.contains("motion-ready")) root.classList.remove("has-motion");
+        }, 3000);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/glass.css' | relative_url }}">
+  <script src="{{ '/assets/vendor/gsap.min.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/glass.js' | relative_url }}" defer></script>
 </head>
 <body id="top">
@@ -90,8 +105,9 @@ layout: null
     {%- assign tag = post.tags[0] | default: post.category | default: "Terbaru" -%}
     <article class="featured glass spotlight">
       {%- if post.image or post.thumbnail %}
+      {%- assign cover = post.image | default: post.thumbnail %}
       <a class="featured-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ post.image | default: post.thumbnail | relative_url }}" alt="{{ post.title }}" loading="eager">
+        {% include responsive-image.html src=cover alt=post.title loading="eager" fetchpriority="high" sizes="(max-width: 900px) calc(100vw - 32px), 600px" %}
         <span class="media-flag">Artikel Terbaru</span>
       </a>
       {%- else %}
@@ -130,7 +146,7 @@ layout: null
 
     <!-- 2. Artikel lainnya (grid) -->
     <section class="archive" id="tulisan" aria-labelledby="bacaan-lainnya">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="section-kicker">Arsip tulisan</span>
           <h2 class="section-title" id="bacaan-lainnya">Bacaan Lainnya</h2>
@@ -141,10 +157,11 @@ layout: null
       <div class="article-grid">
         {%- for post in site.posts offset:1 -%}
         {%- assign tag = post.tags[0] | default: post.category | default: "Catatan" -%}
-        <article class="card glass spotlight">
+        <article class="card glass spotlight" data-reveal>
           {%- if post.image or post.thumbnail %}
+          {%- assign cover = post.image | default: post.thumbnail %}
           <a class="card-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-            <img src="{{ post.image | default: post.thumbnail | relative_url }}" alt="{{ post.title }}" loading="lazy">
+            {% include responsive-image.html src=cover alt=post.title sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1180px) 44vw, 360px" %}
           </a>
           {%- else %}
           <div class="card-media card-media--empty" aria-hidden="true"><span>Tanpa gambar</span></div>
@@ -180,7 +197,7 @@ layout: null
   </main>
 
   <footer class="site-footer">
-    <div class="footer-shell glass">
+    <div class="footer-shell glass" data-reveal>
       <a href="{{ '/' | relative_url }}" class="footer-brand" aria-label="Alfiandi-ux — Beranda">Alfiandi<span>-ux</span></a>
       <p class="footer-copy">© {{ site.time | date: "%Y" }} Alfiandi-ux. Sistem ditenagai oleh Jekyll &amp; Decap CMS.</p>
       <a href="#top" class="footer-link">Kembali ke atas <span aria-hidden="true">↑</span></a>

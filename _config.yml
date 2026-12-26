@@ -23,6 +23,8 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
+  - scripts/
+  - README.md
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/

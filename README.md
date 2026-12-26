@@ -1,0 +1,16 @@
+# Alfiandi-ux
+
+Blog pribadi berbasis Jekyll, dideploy ke Cloudflare Pages (dan GitHub Pages) melalui GitHub Actions. Panel admin Decap CMS tersedia di `/admin/`.
+
+## Optimasi performa
+
+- **Gambar cover responsif** — `scripts/optimize-images.py` membaca `image`/`thumbnail` dari front matter di `_posts/`, memotongnya ke rasio 16:10, lalu membuat varian AVIF dan WebP (480/800/1200w sesuai ukuran sumber) di `assets/images/optimized/`. Metadata untuk tag `<picture>` ditulis ke `_data/images.yml`.
+- **Fallback aman** — gambar baru yang belum diproses otomatis memakai file asli lewat `_includes/responsive-image.html`, jadi situs tetap berjalan normal.
+- **Otomatis saat deploy** — kedua workflow di `.github/workflows/` menjalankan skrip optimasi sebelum build Jekyll. Setelah menambah/mengganti cover secara lokal, jalankan:
+
+  ```bash
+  python3 scripts/optimize-images.py
+  ```
+
+- **GSAP** — `assets/vendor/gsap.min.js` (GSAP 3.15.1, self-hosted) dipakai untuk animasi reveal elemen `[data-reveal]` saat masuk viewport. GSAP hanya dimuat di halaman beranda dan halaman tulisan; halaman RSS tidak memuatnya. Pengguna dengan `prefers-reduced-motion` tidak memuat animasi.
+- **Latar dekoratif** — animasi orb dan grain dijeda di perangkat sentuh/layar kecil agar kartu glass tidak terus-menerus di-blur ulang.
