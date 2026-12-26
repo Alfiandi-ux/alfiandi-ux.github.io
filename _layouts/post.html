@@ -1,7 +1,7 @@
 ---
 layout: null
 ---
-{%- assign meta_description = page.excerpt | default: page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape -%}
+{%- assign meta_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
 {%- assign label = page.tags[0] | default: page.category | default: "Catatan" -%}
 {%- assign cover = page.image | default: page.thumbnail -%}
 {%- assign read_time = content | strip_html | number_of_words | divided_by: 180.0 | ceil -%}
@@ -11,7 +11,7 @@ layout: null
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title }} | Alfiandi-ux</title>
-  <meta name="description" content="{{ meta_description }}">
+  <meta name="description" content="{{ meta_description | escape }}">
   <meta name="theme-color" content="#06070f" id="theme-color">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
@@ -19,6 +19,7 @@ layout: null
   <link rel="preload" href="{{ '/assets/fonts/instrument-serif.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/instrument-serif-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | default: 'Alfiandi-ux' }} — Feed" href="{{ '/feed.xml' | relative_url }}">
+  {%- include seo-tags.html title=page.title description=meta_description type="article" image=cover image_alt=page.title %}
   <script>
     (function () {
       try {
@@ -96,7 +97,7 @@ layout: null
       <header class="article-header glass">
         <div class="article-meta">
           <span class="badge">{{ label }}</span>
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-id.html date=page.date %}</time>
           <span>Oleh {{ page.author | default: "Alfiandi" }}</span>
           <span>{{ read_time }} menit baca</span>
         </div>

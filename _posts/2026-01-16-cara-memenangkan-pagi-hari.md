@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Cara Memenangkan Pagi Hari
+description: "Sembilan langkah sederhana untuk memenangkan pagi: bangun lebih awal, beribadah, bergerak, dan berangkat kerja dengan semangat."
 date: 2026-01-16T05:58:00.000+07:00
 image: /assets/images/uploads/cover-1798173724025-35958.jpg
 ---

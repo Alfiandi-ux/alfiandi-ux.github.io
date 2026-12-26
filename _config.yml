@@ -4,11 +4,15 @@ description: Catatan dan pemikiran pribadi Alfiandi tentang kehidupan, tulisan, 
 author:
   name: Alfiandi
 baseurl: "" # biarkan kosong
-url: "https://alfiandi-ux.pages.dev" # URL website Anda (dihosting di Cloudflare Pages)
+# Domain kanonik: GitHub Pages. Deploy Cloudflare Pages dialihkan ke sini lewat _redirects.
+url: "https://alfiandi-ux.github.io"
+timezone: Asia/Jakarta
 
 # Pengaturan Jekyll
 markdown: kramdown
 permalink: /:categories/:year/:month/:day/:title.html
+include:
+  - _redirects
 
 # Plugin yang diperlukan (untuk meta tag dan pagination)
 plugins:

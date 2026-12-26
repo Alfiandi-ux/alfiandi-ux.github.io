@@ -1,6 +1,6 @@
 # Alfiandi-ux
 
-Blog pribadi berbasis Jekyll, dideploy ke Cloudflare Pages (dan GitHub Pages) melalui GitHub Actions. Panel admin Decap CMS tersedia di `/admin/`.
+Blog pribadi berbasis Jekyll dengan domain kanonik **https://alfiandi-ux.github.io** (GitHub Pages). Deploy Cloudflare Pages (`alfiandi-ux.pages.dev`) dialihkan 301 ke domain kanonik lewat file `_redirects`. Semua tanggal ditampilkan dalam WIB (`Asia/Jakarta`). Panel admin Decap CMS tersedia di `/admin/`.
 
 ## Optimasi performa
 

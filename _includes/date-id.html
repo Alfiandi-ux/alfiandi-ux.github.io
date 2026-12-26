@@ -1,0 +1,8 @@
+{%- comment -%}
+  Format tanggal dalam bahasa Indonesia, mengikuti timezone situs (Asia/Jakarta).
+  Pemakaian: {% include date-id.html date=post.date %}
+{%- endcomment -%}
+{%- assign _months = "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember" | split: "," -%}
+{%- assign _month = include.date | date: "%-m" | plus: 0 -%}
+{%- assign _month_index = _month | minus: 1 -%}
+{{- include.date | date: "%-d" }} {{ _months[_month_index] }} {{ include.date | date: "%Y" -}}

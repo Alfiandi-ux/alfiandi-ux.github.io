@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Tentang Rasa Takut
+description: "Renungan tentang rasa takut: apa yang terjadi di otak, bagaimana ia bisa membekukan hidup, dan mengapa kita perlu menguasainya."
 date: 2024-05-06T19:03:00.000+07:00
 image: /assets/images/uploads/1000266671.jpg
 ---

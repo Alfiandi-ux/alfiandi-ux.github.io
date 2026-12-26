@@ -1,20 +1,23 @@
 ---
 layout: null
 ---
+{%- assign meta_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- assign seo_title = page.title | default: site.title -%}
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} — Alfiandi{% else %}Alfiandi — Catatan dan Pemikiran{% endif %}</title>
-  <meta name="description" content="{{ page.excerpt | default: page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  <title>{% if page.title %}{{ page.title }} — Alfiandi-ux{% else %}Alfiandi-ux — Catatan dan Pemikiran{% endif %}</title>
+  <meta name="description" content="{{ meta_description | escape }}">
   <meta name="theme-color" content="#06070f" id="theme-color">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/manrope.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/instrument-serif.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/instrument-serif-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="alternate" type="application/atom+xml" title="{{ site.title | default: 'Alfiandi' }} — Feed" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | default: 'Alfiandi-ux' }} — Feed" href="{{ '/feed.xml' | relative_url }}">
+  {%- include seo-tags.html title=seo_title description=meta_description type="website" %}
   <script>
     (function () {
       try {

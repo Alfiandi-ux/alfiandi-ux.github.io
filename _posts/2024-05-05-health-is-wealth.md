@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Health is Wealth
+description: "Kisah masa kecil yang sering sakit dan pelajaran bahwa kesehatan adalah kekayaan utama—Aturan Nomor 1 yang tak boleh dilupakan."
 date: 2024-05-05T08:14:00.000+07:00
 image: /assets/images/uploads/1000199510.jpg
 ---

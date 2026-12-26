@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Orang Yang Berada di Arena
+description: "Kutipan Theodore Roosevelt tentang orang yang berani turun ke arena—berjuang, gagal, dan bangkit dengan keberanian."
 date: 2025-08-19T05:11:00.000+07:00
 image: /assets/images/uploads/1000276627.jpg
 ---

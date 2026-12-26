@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url={{ page.target | relative_url }}">
+  <link rel="canonical" href="{{ page.target | absolute_url }}">
+  <title>Mengalihkan…</title>
+  <script>location.replace("{{ page.target | relative_url }}" + location.search + location.hash);</script>
+</head>
+<body>
+  <p>Halaman ini telah pindah ke <a href="{{ page.target | relative_url }}">{{ page.target_title | default: "tulisan terbaru" }}</a>.</p>
+</body>
+</html>

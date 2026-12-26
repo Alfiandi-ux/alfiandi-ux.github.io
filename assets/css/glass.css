@@ -89,7 +89,7 @@
   --bg-deep: #e5eaf8;
   --text: #191c2e;
   --text-soft: #4d5068;
-  --text-muted: #6d708a;
+  --text-muted: #575c76;
   --heading: #191c2e;
   --body-text: #343850;
   --em-text: #2a2d45;
@@ -111,8 +111,8 @@
   --badge-bg: linear-gradient(135deg, rgba(111, 82, 220, 0.14), rgba(11, 143, 176, 0.1));
   --badge-border: rgba(111, 82, 220, 0.22);
   --badge-text: #4f3aa8;
-  --link: #0a7f9e;
-  --link-underline: rgba(10, 127, 158, 0.35);
+  --link: #076f89;
+  --link-underline: rgba(7, 111, 137, 0.35);
   --link-hover: #5b3fc4;
   --card-hover-shadow:
     0 28px 60px rgba(62, 72, 130, 0.2),
@@ -504,7 +504,7 @@ main.container {
   gap: 8px;
   padding: 8px 17px;
   border-radius: var(--radius-pill);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-soft);
@@ -599,7 +599,7 @@ main.container {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   color: var(--text-soft);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -654,7 +654,7 @@ main.container {
   flex-wrap: wrap;
   gap: 8px 12px;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -667,7 +667,7 @@ main.container {
   border-radius: var(--radius-pill);
   background: var(--badge-bg);
   color: var(--badge-text);
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.11em;
   line-height: 1.5;
@@ -725,7 +725,7 @@ main.container {
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   backdrop-filter: blur(16px) saturate(150%);
   color: #fff;
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.5;
@@ -748,7 +748,7 @@ main.container {
   height: 100%;
   min-height: 430px;
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -797,7 +797,7 @@ main.container {
 
 .author {
   color: var(--text-soft);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 
@@ -811,7 +811,7 @@ main.container {
   background: var(--control-bg);
   box-shadow: var(--control-inset);
   color: var(--text-on-surface);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
   transition:
     background 0.25s ease,
@@ -839,7 +839,7 @@ main.container {
   display: block;
   margin-bottom: 6px;
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -860,7 +860,7 @@ main.container {
   border-radius: var(--radius-pill);
   background: var(--surface-1);
   color: var(--text-soft);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -910,7 +910,7 @@ main.container {
   display: grid;
   place-items: center;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -964,7 +964,7 @@ main.container {
   padding-top: 16px;
   border-top: 1px solid var(--divider);
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -1012,7 +1012,7 @@ main.container {
   gap: 8px 12px;
   margin-bottom: 20px;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -1308,7 +1308,7 @@ main.container {
 .footer-copy {
   flex: 1 1 260px;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1.65;
 }
 
@@ -1321,7 +1321,7 @@ main.container {
   border-radius: var(--radius-pill);
   background: var(--surface-1);
   color: var(--text-soft);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -1365,7 +1365,7 @@ main.container {
   display: block;
   margin-bottom: 10px;
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1404,7 +1404,7 @@ main.container {
   box-shadow: var(--control-inset);
   color: var(--text-on-surface);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -1735,7 +1735,7 @@ html[data-theme="light"]::-webkit-scrollbar-thumb:hover {
   .nav-links a,
   .nav-cta {
     padding: 7px 13px;
-    font-size: 0.76rem;
+    font-size: 0.82rem;
   }
 
   main.container {
@@ -1824,7 +1824,7 @@ html[data-theme="light"]::-webkit-scrollbar-thumb:hover {
   .nav-cta {
     gap: 6px;
     padding: 6px 10px;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
   }
 
   .nav-cta svg {

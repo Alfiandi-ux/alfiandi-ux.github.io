@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Tentang Kemenangan
+description: "Renungan tentang kemenangan sebagai kebiasaan, disiplin, keberanian, dan bahasa yang membentuk cara kita menjalani hidup."
 date: 2025-12-15T06:43:00.000+07:00
 image: /assets/images/uploads/1000342121.jpg
 ---

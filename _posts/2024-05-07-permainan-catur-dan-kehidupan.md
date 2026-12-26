@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Permainan Catur dan kehidupan
+description: "Pelajaran dari permainan catur—strategi, perhitungan, dan keberanian mengambil risiko—yang ternyata sejalan dengan kehidupan."
 date: 2024-05-07T07:17:00.000+07:00
 image: /assets/images/uploads/1000256164.jpg
 ---

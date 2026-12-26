@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Tentang Pertanyaan
+description: "Dua puluh lima pertanyaan reflektif tentang istirahat, penundaan, keberanian, cinta, dan makna hidup yang layak ditanyakan pada diri sendiri."
 date: 2025-11-11T05:21:00.000+07:00
 image: /assets/images/uploads/1000230653.jpg
 ---

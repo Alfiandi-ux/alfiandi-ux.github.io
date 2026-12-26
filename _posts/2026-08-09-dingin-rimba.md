@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Dingin Rimba
+description: "Puisi pendek tentang kesunyian, dingin, dan keberanian menjalani hidup di rimba Gunung Pesagi."
 date: 2026-08-09T23:19:00.000+07:00
 category: Tulisan
 image: /assets/images/uploads/1000336938.jpg

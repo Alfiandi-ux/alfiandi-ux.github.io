@@ -164,9 +164,29 @@
   }
 
   function postUrl(post) {
-    const fromDate = String(post.date || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
-    const fromName = String(post.name || "").match(/^(\d{4})-(\d{2})-(\d{2})-/);
-    const [, y, m, d] = fromDate || fromName || ["", "0000", "00", "00"];
+    // Permalink Jekyll memakai tanggal menurut timezone situs (Asia/Jakarta),
+    // bukan sekadar tanggal yang tertulis di front matter.
+    let y, m, d;
+    const parsed = post.date ? new Date(post.date) : null;
+    if (parsed && !isNaN(parsed.getTime())) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Jakarta",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).formatToParts(parsed);
+        const pick = (type) => { const part = parts.find((p) => p.type === type); return part ? part.value : ""; };
+        y = pick("year"); m = pick("month"); d = pick("day");
+      } catch (_) {
+        y = m = d = "";
+      }
+    }
+    if (!y || !m || !d) {
+      const fromDate = String(post.date || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      const fromName = String(post.name || "").match(/^(\d{4})-(\d{2})-(\d{2})-/);
+      [, y, m, d] = fromDate || fromName || ["", "0000", "00", "00"];
+    }
     const slug = String(post.name || "")
       .replace(/^\d{4}-\d{2}-\d{2}-/, "")
       .replace(/\.(md|markdown|html)$/i, "");

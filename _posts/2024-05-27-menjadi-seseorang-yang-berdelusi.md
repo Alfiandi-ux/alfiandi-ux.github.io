@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Menjadi Seseorang Yang Berdelusi
+description: "Mengapa delusi dan khayalan tidak selalu buruk: keberanian bermimpi di luar realitas yang membatasi dan berani menanggung risikonya."
 date: 2024-05-27T21:45:00.000+07:00
 image: /assets/images/uploads/1000188925.jpg
 ---
